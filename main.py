@@ -32,8 +32,9 @@ while True:
             print("Valor inválido.")
             continue
         tipo = input("Tipo (Entrada/Saída): ")
+        categoria = input("Categoria: ")
         if tipo == "Entrada" or tipo == "Saída":
-            lancamentos.append({"descricao": descricao, "valor": valor, "tipo": tipo})
+            lancamentos.append({"descricao": descricao, "valor": valor, "tipo": tipo, "categoria": categoria})
             print("Lançamento cadastrado!")
         else:
             print("Tipo inválido. Use Entrada ou Saída.")
