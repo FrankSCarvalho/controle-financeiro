@@ -1,10 +1,10 @@
 def calcular_saldo(lancamentos):
     saldo = 0
     for l in lancamentos:
-        if l[2] == "Entrada":
-            saldo += l[1]
+        if l["tipo"] == "Entrada":
+            saldo += l["valor"]
         else:
-            saldo -= l[1]
+            saldo -= l["valor"]
     return saldo
 
 
@@ -20,7 +20,7 @@ while True:
     tipo = input("Tipo (Entrada/Saída): ")
 
     if tipo == "Entrada" or tipo == "Saída":
-        lancamentos.append([descricao, valor, tipo])
+        lancamentos.append({"descricao": descricao, "valor": valor, "tipo": tipo})
     else:
         print("Tipo inválido. Use Entrada ou Saída.")
 
