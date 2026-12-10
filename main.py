@@ -1,3 +1,6 @@
+import json
+
+
 def calcular_saldo(lancamentos):
     saldo = 0
     for l in lancamentos:
@@ -34,3 +37,6 @@ for lancamento in lancamentos:
 
 saldo = calcular_saldo(lancamentos)
 print(f"Saldo: R$ {saldo}")
+
+with open("lancamentos.json", "w") as f:
+    json.dump(lancamentos, f)
