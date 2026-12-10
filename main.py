@@ -12,7 +12,11 @@ lancamentos = []
 
 while True:
     descricao = input("Descrição: ")
-    valor = float(input("Valor: "))
+    try:
+        valor = float(input("Valor: "))
+    except ValueError:
+        print("Valor inválido.")
+        continue
     tipo = input("Tipo (Entrada/Saída): ")
 
     if tipo == "Entrada" or tipo == "Saída":
