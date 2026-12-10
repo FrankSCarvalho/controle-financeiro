@@ -3,11 +3,11 @@ import json
 
 def calcular_saldo(lancamentos):
     saldo = 0
-    for l in lancamentos:
-        if l["tipo"] == "Entrada":
-            saldo += l["valor"]
+    for lancamento in lancamentos:
+        if lancamento["tipo"] == "Entrada":
+            saldo += lancamento["valor"]
         else:
-            saldo -= l["valor"]
+            saldo -= lancamento["valor"]
     return saldo
 
 
@@ -48,7 +48,7 @@ while True:
         print(f"Saldo: R$ {saldo}")
     elif opcao == "4":
         categoria = input("Categoria para filtrar: ")
-        filtrados = [l for l in lancamentos if l.get("categoria") == categoria]
+        filtrados = [lancamento for lancamento in lancamentos if lancamento.get("categoria") == categoria]
         print("Filtrados:")
         for lancamento in filtrados:
             print(lancamento)
