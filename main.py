@@ -11,7 +11,11 @@ def calcular_saldo(lancamentos):
     return saldo
 
 
-lancamentos = []
+try:
+    with open("lancamentos.json") as f:
+        lancamentos = json.load(f)
+except FileNotFoundError:
+    lancamentos = []
 
 while True:
     descricao = input("Descrição: ")
