@@ -21,7 +21,8 @@ while True:
     print("1 - Cadastrar")
     print("2 - Listar")
     print("3 - Saldo")
-    print("4 - Sair")
+    print("4 - Filtrar por categoria")
+    print("5 - Sair")
     opcao = input("Escolha: ")
 
     if opcao == "1":
@@ -46,6 +47,12 @@ while True:
         saldo = calcular_saldo(lancamentos)
         print(f"Saldo: R$ {saldo}")
     elif opcao == "4":
+        categoria = input("Categoria para filtrar: ")
+        filtrados = [l for l in lancamentos if l.get("categoria") == categoria]
+        print("Filtrados:")
+        for lancamento in filtrados:
+            print(lancamento)
+    elif opcao == "5":
         break
     else:
         print("Opção inválida.")
