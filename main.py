@@ -7,10 +7,13 @@ while True:
 
     if tipo == "Entrada" or tipo == "Saída":
         lancamentos.append([descricao, valor, tipo])
-        print(lancamentos)
     else:
         print("Tipo inválido. Use Entrada ou Saída.")
 
     continuar = input("Cadastrar outro? (s/n): ")
     if continuar != "s":
         break
+
+print("Lançamentos:")
+for lancamento in lancamentos:
+    print(lancamento)
