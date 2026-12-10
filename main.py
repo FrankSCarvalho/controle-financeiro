@@ -23,7 +23,8 @@ while True:
     print("2 - Listar")
     print("3 - Saldo")
     print("4 - Filtrar por categoria")
-    print("5 - Sair")
+    print("5 - Total por categoria")
+    print("6 - Sair")
     opcao = input("Escolha: ")
 
     if opcao == "1":
@@ -55,6 +56,10 @@ while True:
         for lancamento in filtrados:
             print(lancamento)
     elif opcao == "5":
+        categoria = input("Categoria para somar: ")
+        total = sum(lancamento["valor"] for lancamento in lancamentos if lancamento.get("categoria") == categoria)
+        print(f"Total em {categoria}: R$ {total}")
+    elif opcao == "6":
         break
     else:
         print("Opção inválida.")
