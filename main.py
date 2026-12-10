@@ -17,3 +17,12 @@ while True:
 print("Lançamentos:")
 for lancamento in lancamentos:
     print(lancamento)
+
+saldo = 0
+for l in lancamentos:
+    if l[2] == "Entrada":
+        saldo += l[1]
+    else:
+        saldo -= l[1]
+
+print(f"Saldo: R$ {saldo}")
