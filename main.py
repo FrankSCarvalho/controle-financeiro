@@ -18,29 +18,36 @@ except FileNotFoundError:
     lancamentos = []
 
 while True:
-    descricao = input("Descrição: ")
-    try:
-        valor = float(input("Valor: "))
-    except ValueError:
-        print("Valor inválido.")
-        continue
-    tipo = input("Tipo (Entrada/Saída): ")
+    print("1 - Cadastrar")
+    print("2 - Listar")
+    print("3 - Saldo")
+    print("4 - Sair")
+    opcao = input("Escolha: ")
 
-    if tipo == "Entrada" or tipo == "Saída":
-        lancamentos.append({"descricao": descricao, "valor": valor, "tipo": tipo})
-    else:
-        print("Tipo inválido. Use Entrada ou Saída.")
-
-    continuar = input("Cadastrar outro? (s/n): ")
-    if continuar != "s":
+    if opcao == "1":
+        descricao = input("Descrição: ")
+        try:
+            valor = float(input("Valor: "))
+        except ValueError:
+            print("Valor inválido.")
+            continue
+        tipo = input("Tipo (Entrada/Saída): ")
+        if tipo == "Entrada" or tipo == "Saída":
+            lancamentos.append({"descricao": descricao, "valor": valor, "tipo": tipo})
+            print("Lançamento cadastrado!")
+        else:
+            print("Tipo inválido. Use Entrada ou Saída.")
+    elif opcao == "2":
+        print("Lançamentos:")
+        for lancamento in lancamentos:
+            print(lancamento)
+    elif opcao == "3":
+        saldo = calcular_saldo(lancamentos)
+        print(f"Saldo: R$ {saldo}")
+    elif opcao == "4":
         break
-
-print("Lançamentos:")
-for lancamento in lancamentos:
-    print(lancamento)
-
-saldo = calcular_saldo(lancamentos)
-print(f"Saldo: R$ {saldo}")
+    else:
+        print("Opção inválida.")
 
 with open("lancamentos.json", "w") as f:
     json.dump(lancamentos, f)
