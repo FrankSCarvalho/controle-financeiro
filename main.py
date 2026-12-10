@@ -1,4 +1,5 @@
 import json
+from datetime import date
 
 
 def calcular_saldo(lancamentos):
@@ -34,8 +35,9 @@ while True:
             continue
         tipo = input("Tipo (Entrada/Saída): ")
         categoria = input("Categoria: ")
+        data = date.today().strftime("%d/%m/%Y")
         if tipo == "Entrada" or tipo == "Saída":
-            lancamentos.append({"descricao": descricao, "valor": valor, "tipo": tipo, "categoria": categoria})
+            lancamentos.append({"descricao": descricao, "valor": valor, "tipo": tipo, "categoria": categoria, "data": data})
             print("Lançamento cadastrado!")
         else:
             print("Tipo inválido. Use Entrada ou Saída.")
