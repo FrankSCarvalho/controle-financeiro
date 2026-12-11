@@ -67,13 +67,13 @@ while True:
         print(f"Saldo: R$ {saldo}")
     elif opcao == "4":
         categoria = input("Categoria para filtrar: ")
-        filtrados = [lancamento for lancamento in lancamentos if lancamento.get("categoria") == categoria]
+        filtrados = filtrar_por_categoria(categoria)
         print("Filtrados:")
         for lancamento in filtrados:
             print(lancamento)
     elif opcao == "5":
         categoria = input("Categoria para somar: ")
-        total = sum(lancamento["valor"] for lancamento in lancamentos if lancamento.get("categoria") == categoria)
+        total = total_por_categoria(categoria)
         print(f"Total em {categoria}: R$ {total}")
     elif opcao == "6":
         break
