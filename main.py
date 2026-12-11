@@ -54,7 +54,7 @@ while True:
             categoria = sugestao
         data = date.today().strftime("%d/%m/%Y")
         if tipo == "Entrada" or tipo == "Saída":
-            lancamentos.append({"descricao": descricao, "valor": valor, "tipo": tipo, "categoria": categoria, "data": data})
+            inserir_lancamento(descricao, valor, tipo, categoria, data)
             print("Lançamento cadastrado!")
         else:
             print("Tipo inválido. Use Entrada ou Saída.")
