@@ -60,7 +60,7 @@ while True:
             print("Tipo inválido. Use Entrada ou Saída.")
     elif opcao == "2":
         print("Lançamentos:")
-        for lancamento in lancamentos:
+        for lancamento in listar_lancamentos():
             print(lancamento)
     elif opcao == "3":
         saldo = calcular_saldo(lancamentos)
