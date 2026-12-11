@@ -1,5 +1,6 @@
 import json
 from datetime import date
+from banco import inserir_lancamento, listar_lancamentos, filtrar_por_categoria, total_por_categoria
 
 
 def calcular_saldo(lancamentos):
