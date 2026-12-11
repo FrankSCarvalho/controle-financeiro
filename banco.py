@@ -9,3 +9,8 @@ conexao.commit()
 def inserir_lancamento(descricao, valor, tipo, categoria, data):
     cursor.execute("INSERT INTO lancamentos VALUES (?, ?, ?, ?, ?)", (descricao, valor, tipo, categoria, data))
     conexao.commit()
+
+
+def listar_lancamentos():
+    cursor.execute("SELECT * FROM lancamentos")
+    return cursor.fetchall()
