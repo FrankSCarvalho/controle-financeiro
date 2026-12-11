@@ -1,16 +1,5 @@
-import json
 from datetime import date
-from banco import inserir_lancamento, listar_lancamentos, filtrar_por_categoria, total_por_categoria
-
-
-def calcular_saldo(lancamentos):
-    saldo = 0
-    for lancamento in lancamentos:
-        if lancamento["tipo"] == "Entrada":
-            saldo += lancamento["valor"]
-        else:
-            saldo -= lancamento["valor"]
-    return saldo
+from banco import inserir_lancamento, listar_lancamentos, filtrar_por_categoria, total_por_categoria, calcular_saldo
 
 
 def sugerir_categoria(descricao):
@@ -23,12 +12,6 @@ def sugerir_categoria(descricao):
         return "Moradia"
     return "Outros"
 
-
-try:
-    with open("lancamentos.json") as f:
-        lancamentos = json.load(f)
-except FileNotFoundError:
-    lancamentos = []
 
 while True:
     print("1 - Cadastrar")
@@ -63,7 +46,7 @@ while True:
         for lancamento in listar_lancamentos():
             print(lancamento)
     elif opcao == "3":
-        saldo = calcular_saldo(lancamentos)
+        saldo = calcular_saldo()
         print(f"Saldo: R$ {saldo}")
     elif opcao == "4":
         categoria = input("Categoria para filtrar: ")
@@ -79,6 +62,3 @@ while True:
         break
     else:
         print("Opção inválida.")
-
-with open("lancamentos.json", "w") as f:
-    json.dump(lancamentos, f)
