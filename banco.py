@@ -14,3 +14,8 @@ def inserir_lancamento(descricao, valor, tipo, categoria, data):
 def listar_lancamentos():
     cursor.execute("SELECT * FROM lancamentos")
     return cursor.fetchall()
+
+
+def filtrar_por_categoria(categoria):
+    cursor.execute("SELECT * FROM lancamentos WHERE categoria = ?", (categoria,))
+    return cursor.fetchall()
