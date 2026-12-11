@@ -12,6 +12,17 @@ def calcular_saldo(lancamentos):
     return saldo
 
 
+def sugerir_categoria(descricao):
+    descricao = descricao.lower()
+    if "mercado" in descricao or "supermercado" in descricao or "feira" in descricao:
+        return "Alimentação"
+    if "uber" in descricao or "gasolina" in descricao or "ônibus" in descricao:
+        return "Transporte"
+    if "aluguel" in descricao or "luz" in descricao or "internet" in descricao:
+        return "Moradia"
+    return "Outros"
+
+
 try:
     with open("lancamentos.json") as f:
         lancamentos = json.load(f)
@@ -29,13 +40,17 @@ while True:
 
     if opcao == "1":
         descricao = input("Descrição: ")
+        sugestao = sugerir_categoria(descricao)
+        print(f"Sugestão de categoria: {sugestao}")
         try:
             valor = float(input("Valor: "))
         except ValueError:
             print("Valor inválido.")
             continue
         tipo = input("Tipo (Entrada/Saída): ")
-        categoria = input("Categoria: ")
+        categoria = input("Categoria (Enter para aceitar a sugestão): ")
+        if categoria == "":
+            categoria = sugestao
         data = date.today().strftime("%d/%m/%Y")
         if tipo == "Entrada" or tipo == "Saída":
             lancamentos.append({"descricao": descricao, "valor": valor, "tipo": tipo, "categoria": categoria, "data": data})
