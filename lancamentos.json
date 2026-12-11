@@ -1,1 +1,1 @@
-[{"descricao": "Sal\u00e1rio", "valor": 2750.0, "tipo": "Entrada"}, {"descricao": "Pagamento da Fatura do Cart\u00e3o de Cr\u00e9dito", "valor": 256.0, "tipo": "Sa\u00edda", "categoria": "Banco", "data": "11/12/2026"}]
+[{"descricao": "Sal\u00e1rio", "valor": 2750.0, "tipo": "Entrada"}, {"descricao": "Pagamento da Fatura do Cart\u00e3o de Cr\u00e9dito", "valor": 256.0, "tipo": "Sa\u00edda", "categoria": "Banco", "data": "11/12/2026"}, {"descricao": "Pagamento da Conta de Energia", "valor": 120.0, "tipo": "Sa\u00edda", "categoria": "Casa", "data": "11/12/2026"}]
