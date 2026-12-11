@@ -19,3 +19,8 @@ def listar_lancamentos():
 def filtrar_por_categoria(categoria):
     cursor.execute("SELECT * FROM lancamentos WHERE categoria = ?", (categoria,))
     return cursor.fetchall()
+
+
+def total_por_categoria(categoria):
+    cursor.execute("SELECT SUM(valor) FROM lancamentos WHERE categoria = ?", (categoria,))
+    return cursor.fetchone()[0]
