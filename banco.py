@@ -24,3 +24,11 @@ def filtrar_por_categoria(categoria):
 def total_por_categoria(categoria):
     cursor.execute("SELECT SUM(valor) FROM lancamentos WHERE categoria = ?", (categoria,))
     return cursor.fetchone()[0]
+
+
+def calcular_saldo():
+    cursor.execute("SELECT SUM(valor) FROM lancamentos WHERE tipo = 'Entrada'")
+    entradas = cursor.fetchone()[0] or 0
+    cursor.execute("SELECT SUM(valor) FROM lancamentos WHERE tipo = 'Saída'")
+    saidas = cursor.fetchone()[0] or 0
+    return entradas - saidas
